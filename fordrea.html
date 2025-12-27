@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Drea 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* make sizing predictable */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffb6c1, #fff1a8);
+  position: relative;
+}
+
+/* Sparkles/Hearts Decorations */
+.decor {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-50vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* Pages */
+.page {
+  display: none;
+  text-align: center;
+  max-width: 600px;
+  width: min(90%, 600px);
+  padding: 20px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 4px solid rgba(255,255,255,0.5);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+  animation: fade 0.8s ease;
+  position: relative;
+  z-index: 1;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #222;
+  text-shadow: 1px 1px 3px rgba(255,255,255,0.6);
+}
+
+p {
+  opacity: 0.95;
+  line-height: 1.6;
+  color: #222;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary {
+  background: linear-gradient(135deg, #ff92b3, #fff58b);
+  color: #000;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.secondary {
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gif {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 16px;
+  margin-top: 20px;
+  border: 3px solid rgba(255,255,255,0.6);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Scrollable YAY paragraph container */
+.yay-text {
+  max-height: 35vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-y: auto;
+  padding: 15px 20px;
+  margin: 15px auto;
+  text-align: left;
+  line-height: 1.5;
+  color: #222;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive tweaks for small screens */
+@media (max-width: 480px) {
+  body { align-items: flex-start; padding: 12px; }
+  .page { padding: 12px; border-radius: 16px; max-height: calc(100vh - 30px); }
+  h1 { font-size: 20px; }
+  button { padding: 10px 18px; font-size: 14px; }
+  .gif { max-width: 180px; }
+  .yay-text { max-height: 40vh; padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Decorations -->
+<div class="decor" style="left:5%; animation-duration: 5s;"></div>
+<div class="decor" style="left:20%; animation-duration: 6s;"></div>
+<div class="decor" style="left:35%; animation-duration: 7s;"></div>
+<div class="decor" style="left:50%; animation-duration: 5.5s;"></div>
+<div class="decor" style="left:65%; animation-duration: 6.5s;"></div>
+<div class="decor" style="left:80%; animation-duration: 7.5s;"></div>
+<div class="decor" style="left:90%; animation-duration: 8s;"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>HIIIIII NOOB</h1>
+  <p>
+    I made this just for you hehe<br>
+    Take a deep breath baby, and then tap the button.
+  </p>
+  <img class="gif" src="cutecouplegif1.gif">
+  <button class="primary" onclick="nextPage(2)">YOU MIGHT WANNA CLICK THIS!</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <p>
+    I like things we have been doing together<br>
+    It feels warm and real and I haven't felt like this since a long time<br><br>
+    And there is something I've been wanting to ask you heheh...
+  </p>
+  <button class="primary" onclick="nextPage(3)">CLICK THIS TWINK</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>May I be your boyfriend...?</h1>
+  <div>
+    <button id="yesBtn" class="primary" onclick="yesClicked()">Yes 💗</button>
+    <button id="noBtn" class="secondary" onclick="noClicked()">No 🙄</button>
+  </div>
+</div>
+
+<!-- YAY PAGE -->
+<div class="page" id="yayPage">
+  <h1>
+    YAYYAYAYAYAYAYYAYAYA
+    YAYYAYAYAYAYAYYAYAYA
+    YAYYAYAYAYAYAYYAYAYA
+  </h1>
+  <div class="yay-text">
+    OKAY NO IM ACTUALLY SO FREAKING HAPPY AND OVER THE MOON AAAA I LOVE YOU SO MUCH BABY<br>
+    I PROMISE I WILL CARE ABOUT YOU AND CHOOSE YOU EVERYDAY MY LOVE !!!<br><br>
+    I AM SO HAPPY TO HAVE YOU IN MY LIFE, EVERY MOMENT WITH YOU MAKES ME SMILE, I LOVE HOW WE LAUGH TOGETHER, HOW YOU MAKE ME FEEL SAFE AND SPECIAL, I PROMISE TO ALWAYS BE THERE FOR YOU, TO LISTEN TO YOU, TO SUPPORT YOU, AND TO MAKE YOU HAPPY EVERY SINGLE DAY, YOU MEAN THE WORLD TO ME, BABY<br><br>
+    I AM LEGIT SO CRAZY ABOUT YOU, BABY, YOU ARE ABSOLUTELY PERFECT IN EVERY WAY, YOUR BEAUTIFUL SMILE LIGHTS UP EVERY ROOM, YOUR SOFT AND GENTLE VOICE IS LIKE ANGELIC MUSIC TO MY EARS, YOUR ELEGANT AND GRACEFUL MANNER MAKES EVERYONE ADMIRE YOU, YOUR EYES ARE BRIGHT AND SPARKLING LIKE STARS, YOUR HAIR IS SILKY AND LUSH, YOUR SKIN IS SO SOFT AND RADIANT, YOUR KIND HEART AND CARING SOUL MAKE YOU MORE BEAUTIFUL THAN ANYTHING IN THE WORLD, YOUR LAUGH IS PURE JOY, YOUR ENERGY IS INFECTIOUS, YOUR PRESENCE IS SO CALMING AND SOOTHING, YOU ARE INTELLIGENT, CHARMING, SWEET, LOVING, FUNNY, ADORABLE, CONFIDENT, AMAZING, INCREDIBLE, AND COMPLETELY UNFORGETTABLE, I CAN’T STOP THINKING ABOUT HOW LUCKY I AM TO HAVE YOU, YOU ARE MY ANGEL, MY SUNSHINE, MY EVERYTHING, AND I PROMISE TO TREASURE YOU, PROTECT YOU, AND MAKE YOU FEEL LOVED EVERY SINGLE DAY, BABY
+  </div>
+  <img class="gif" src="cutecouplegif2.gif">
+</div>
+
+<script>
+let yesCount = 0;
+let noCount = 0;
+
+const yesTexts = [
+  "Are you sure?",
+  "LIKE REALLY SURE?",
+  "A HUNDRED PERCENT SURE?",
+  "JUST TAKE A SEC AND THINK ABOUT IT DUDE 😌",
+  "No changing your mind after this twink",
+  "This is your final answer?!?!",
+  "OKAY ARE YOU REALLY SURE? last chance"
+];
+
+function nextPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n)?.classList.add('active');
+}
+
+function yesClicked() {
+  yesCount++;
+  if (yesCount < yesTexts.length) {
+    document.querySelector('#page3 h1').innerText = yesTexts[yesCount];
+  } else {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('yayPage').classList.add('active');
+  }
+}
+
+function noClicked() {
+  noCount++;
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+
+  yesBtn.style.transform = `scale(${1 + noCount * 0.4})`;
+  noBtn.style.transform = `scale(${1 - noCount * 0.2})`;
+
+  if (noCount >= 3) {
+    noBtn.style.display = "none";
+    document.querySelector('#page3 h1').innerText =
+      "HEY NOOB YOU CANNOT SAY NO TO ME YOU TWINK 😡";
+  }
+}
+</script>
+
+</body>
+</html>
